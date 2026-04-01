@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新能源整车研发数字化平台 — 系统架构</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f2ed;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px;
+    color: #2c2c2c;
+  }
+  h1 {
+    font-size: 26px; font-weight: 600; letter-spacing: 1px;
+    color: #1a1a2e; margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 14px; color: #7a7a7a; margin-bottom: 28px;
+  }
+  .deck { display: flex; flex-direction: column; gap: 28px; max-width: 1280px; width: 100%; }
+  .slide {
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 28px 32px 24px;
+  }
+  .slide-title {
+    font-size: 17px; font-weight: 600; color: #333;
+    margin-bottom: 18px; padding-left: 12px;
+    border-left: 3px solid #4a90d9;
+  }
+  svg { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<h1>新能源整车研发数字化平台</h1>
+<div class="subtitle">基于 MBSE 的软硬一体化系统架构 · Model-Based Systems Engineering</div>
+
+<div class="deck">
+
+<!-- ============ SLIDE 1: 总体架构 ============ -->
+<div class="slide">
+  <div class="slide-title">一、平台总体架构</div>
+  <svg viewBox="0 0 1120 720" width="1120" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="card" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00000012"/>
+      </filter>
+      <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#6b7b8d"/>
+      </marker>
+      <marker id="arrD" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#b0b0b0"/>
+      </marker>
+    </defs>
+
+    <!-- ===== Layer 1: 用户接入层 ===== -->
+    <rect x="40" y="24" width="1040" height="88" rx="12" fill="#eef3fb" stroke="#c5d8ef" stroke-width="1.2"/>
+    <text x="60" y="50" font-size="13" font-weight="600" fill="#3a6ea5">用户接入层 · 数字化工作台</text>
+    <rect x="68" y="62" width="150" height="38" rx="8" fill="#4a90d9" opacity="0.9"/>
+    <text x="143" y="86" text-anchor="middle" font-size="12" fill="#fff">系统工程工作台</text>
+    <rect x="238" y="62" width="150" height="38" rx="8" fill="#4a90d9" opacity="0.9"/>
+    <text x="313" y="86" text-anchor="middle" font-size="12" fill="#fff">EE 设计工作台</text>
+    <rect x="408" y="62" width="150" height="38" rx="8" fill="#4a90d9" opacity="0.9"/>
+    <text x="483" y="86" text-anchor="middle" font-size="12" fill="#fff">软件开发工作台</text>
+    <rect x="578" y="62" width="150" height="38" rx="8" fill="#4a90d9" opacity="0.9"/>
+    <text x="653" y="86" text-anchor="middle" font-size="12" fill="#fff">仿真验证工作台</text>
+    <rect x="748" y="62" width="150" height="38" rx="8" fill="#4a90d9" opacity="0.9"/>
+    <text x="823" y="86" text-anchor="middle" font-size="12" fill="#fff">试验管理台</text>
+    <rect x="918" y="62" width="140" height="38" rx="8" fill="#4a90d9" opacity="0.9"/>
+    <text x="988" y="86" text-anchor="middle" font-size="12" fill="#fff">项目管理驾驶舱</text>
+
+    <!-- ===== Layer 2: MBSE 核心引擎 ===== -->
+    <rect x="40" y="132" width="1040" height="148" rx="12" fill="#fdf6e3" stroke="#e6d9b8" stroke-width="1.2"/>
+    <text x="60" y="158" font-size="13" font-weight="600" fill="#8c6d1f">MBSE 核心引擎 · 模型驱动研发</text>
+
+    <!-- MBSE 四阶段 -->
+    <rect x="68" y="172" width="228" height="92" rx="10" fill="#fff" filter="url(#card)" stroke="#e0d5c0" stroke-width="1"/>
+    <text x="182" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b4c1e">需求工程</text>
+    <text x="182" y="214" text-anchor="middle" font-size="11" fill="#8a7a5a">SysML 需求图 · 需求追溯矩阵</text>
+    <text x="182" y="230" text-anchor="middle" font-size="11" fill="#8a7a5a">功能分解 · 接口定义 · 验收标准</text>
+    <text x="182" y="248" text-anchor="middle" font-size="11" fill="#8a7a5a">→ 传递给功能架构</text>
+
+    <rect x="316" y="172" width="228" height="92" rx="10" fill="#fff" filter="url(#card)" stroke="#e0d5c0" stroke-width="1"/>
+    <text x="430" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b4c1e">功能架构</text>
+    <text x="430" y="214" text-anchor="middle" font-size="11" fill="#8a7a5a">SysML 内部块图 · 功能流</text>
+    <text x="430" y="230" text-anchor="middle" font-size="11" fill="#8a7a5a">功能分配 · 能量流 · 信号流</text>
+    <text x="430" y="248" text-anchor="middle" font-size="11" fill="#8a7a5a">→ 传递给逻辑架构</text>
+
+    <rect x="564" y="172" width="228" height="92" rx="10" fill="#fff" filter="url(#card)" stroke="#e0d5c0" stroke-width="1"/>
+    <text x="678" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b4c1e">逻辑架构</text>
+    <text x="678" y="214" text-anchor="middle" font-size="11" fill="#8a7a5a">SysML 块定义图 · 活动图</text>
+    <text x="678" y="230" text-anchor="middle" font-size="11" fill="#8a7a5a">逻辑组件划分 · 接口契约</text>
+    <text x="678" y="248" text-anchor="middle" font-size="11" fill="#8a7a5a">→ 传递给物理架构</text>
+
+    <rect x="812" y="172" width="248" height="92" rx="10" fill="#fff" filter="url(#card)" stroke="#e0d5c0" stroke-width="1"/>
+    <text x="936" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b4c1e">物理架构</text>
+    <text x="936" y="214" text-anchor="middle" font-size="11" fill="#8a7a5a">硬件拓扑 · 软件部署 · 线束拓扑</text>
+    <text x="936" y="230" text-anchor="middle" font-size="11" fill="#8a7a5a">AUTOSAR 配置 · BOM 生成</text>
+    <text x="936" y="248" text-anchor="middle" font-size="11" fill="#8a7a5a">→ 输出到各工程域执行</text>
+
+    <!-- MBSE flow arrows -->
+    <line x1="296" y1="218" x2="316" y2="218" stroke="#6b7b8d" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="544" y1="218" x2="564" y2="218" stroke="#6b7b8d" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="792" y1="218" x2="812" y2="218" stroke="#6b7b8d" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- ===== Layer 3: 数字孪生 + 能力域 ===== -->
+    <rect x="40" y="300" width="1040" height="200" rx="12" fill="#eef8f0" stroke="#b8dcc0" stroke-width="1.2"/>
+    <text x="60" y="326" font-size="13" font-weight="600" fill="#2d7a3a">数字孪生平台 · 软硬一体化能力域</text>
+
+    <!-- Digital Twin Core -->
+    <rect x="68" y="340" width="200" height="140" rx="10" fill="#2d7a3a" opacity="0.12" stroke="#2d7a3a" stroke-width="1.2"/>
+    <text x="168" y="366" text-anchor="middle" font-size="13" font-weight="600" fill="#2d7a3a">数字孪生引擎</text>
+    <text x="168" y="386" text-anchor="middle" font-size="11" fill="#3d6b44">整车虚拟样机</text>
+    <text x="168" y="402" text-anchor="middle" font-size="11" fill="#3d6b44">多域联合仿真</text>
+    <text x="168" y="418" text-anchor="middle" font-size="11" fill="#3d6b44">实时数据映射</text>
+    <text x="168" y="434" text-anchor="middle" font-size="11" fill="#3d6b44">虚实同步闭环</text>
+    <text x="168" y="456" text-anchor="middle" font-size="11" fill="#3d6b44">SIL → MIL → HIL → 实车</text>
+
+    <!-- 硬件域 -->
+    <rect x="290" y="340" width="230" height="140" rx="10" fill="#fff" filter="url(#card)" stroke="#d8e6dc" stroke-width="1"/>
+    <text x="405" y="366" text-anchor="middle" font-size="13" font-weight="600" fill="#2d7a3a">硬件工程域</text>
+    <text x="405" y="388" text-anchor="middle" font-size="11" fill="#5a7a5e">三电系统：电池 · 电机 · 电控</text>
+    <text x="405" y="406" text-anchor="middle" font-size="11" fill="#5a7a5e">EE 架构：域控 · 线束 · 通信</text>
+    <text x="405" y="424" text-anchor="middle" font-size="11" fill="#5a7a5e">底盘 · 车身 · 热管理仿真</text>
+    <text x="405" y="442" text-anchor="middle" font-size="11" fill="#5a7a5e">PCB/ECAD · 3D 机械 CAD 集成</text>
+    <text x="405" y="460" text-anchor="middle" font-size="11" fill="#5a7a5e">BOM · 供应商协同</text>
+
+    <!-- 软件域 -->
+    <rect x="540" y="340" width="230" height="140" rx="10" fill="#fff" filter="url(#card)" stroke="#d8e6dc" stroke-width="1"/>
+    <text x="655" y="366" text-anchor="middle" font-size="13" font-weight="600" fill="#2d7a3a">软件工程域</text>
+    <text x="655" y="388" text-anchor="middle" font-size="11" fill="#5a7a5e">AUTOSAR CP/AP 配置</text>
+    <text x="655" y="406" text-anchor="middle" font-size="11" fill="#5a7a5e">SOA 服务架构设计</text>
+    <text x="655" y="424" text-anchor="middle" font-size="11" fill="#5a7a5e">应用软件开发 · OTA 管理</text>
+    <text x="655" y="442" text-anchor="middle" font-size="11" fill="#5a7a5e">功能安全 SOTIF 分析</text>
+    <text x="655" y="460" text-anchor="middle" font-size="11" fill="#5a7a5e">CI/CD · 持续集成流水线</text>
+
+    <!-- 验证域 -->
+    <rect x="790" y="340" width="270" height="140" rx="10" fill="#fff" filter="url(#card)" stroke="#d8e6dc" stroke-width="1"/>
+    <text x="925" y="366" text-anchor="middle" font-size="13" font-weight="600" fill="#2d7a3a">仿真验证域</text>
+    <text x="925" y="388" text-anchor="middle" font-size="11" fill="#5a7a5e">多物理场：结构 · 热 · 流体 · NVH</text>
+    <text x="925" y="406" text-anchor="middle" font-size="11" fill="#5a7a5e">控制仿真：MATLAB/Simulink 集成</text>
+    <text x="925" y="424" text-anchor="middle" font-size="11" fill="#5a7a5e">HIL/SIL/MIL 联合测试平台</text>
+    <text x="925" y="442" text-anchor="middle" font-size="11" fill="#5a7a5e">自动驾驶场景库 · 虚拟标定</text>
+    <text x="925" y="460" text-anchor="middle" font-size="11" fill="#5a7a5e">合规认证：ISO 26262 · GB/T</text>
+
+    <!-- ===== Layer 4: 数据与模型底座 ===== -->
+    <rect x="40" y="520" width="1040" height="90" rx="12" fill="#f3eef8" stroke="#cfc0e0" stroke-width="1.2"/>
+    <text x="60" y="546" font-size="13" font-weight="600" fill="#6b3fa0">数据与模型底座</text>
+
+    <rect x="68" y="558" width="180" height="38" rx="8" fill="#7b5ea7" opacity="0.88"/>
+    <text x="158" y="582" text-anchor="middle" font-size="12" fill="#fff">模型仓库 (MBSE)</text>
+
+    <rect x="268" y="558" width="160" height="38" rx="8" fill="#7b5ea7" opacity="0.88"/>
+    <text x="348" y="582" text-anchor="middle" font-size="12" fill="#fff">仿真数据湖</text>
+
+    <rect x="448" y="558" width="160" height="38" rx="8" fill="#7b5ea7" opacity="0.88"/>
+    <text x="528" y="582" text-anchor="middle" font-size="12" fill="#fff">知识图谱</text>
+
+    <rect x="628" y="558" width="170" height="38" rx="8" fill="#7b5ea7" opacity="0.88"/>
+    <text x="713" y="582" text-anchor="middle" font-size="12" fill="#fff">统一数据标准</text>
+
+    <rect x="818" y="558" width="240" height="38" rx="8" fill="#7b5ea7" opacity="0.88"/>
+    <text x="938" y="582" text-anchor="middle" font-size="12" fill="#fff">版本管理 · 变更追溯 · 基线</text>
+
+    <!-- ===== Layer 5: 基础设施 ===== -->
+    <rect x="40" y="628" width="1040" height="76" rx="12" fill="#f5eeeb" stroke="#d8c8bf" stroke-width="1.2"/>
+    <text x="60" y="654" font-size="13" font-weight="600" fill="#8c5a3a">基础设施层</text>
+
+    <rect x="68" y="666" width="160" height="28" rx="7" fill="#c07a4a" opacity="0.85"/>
+    <text x="148" y="685" text-anchor="middle" font-size="11" fill="#fff">HPC 算力集群</text>
+
+    <rect x="248" y="666" width="160" height="28" rx="7" fill="#c07a4a" opacity="0.85"/>
+    <text x="328" y="685" text-anchor="middle" font-size="11" fill="#fff">云原生平台 K8s</text>
+
+    <rect x="428" y="666" width="160" height="28" rx="7" fill="#c07a4a" opacity="0.85"/>
+    <text x="508" y="685" text-anchor="middle" font-size="11" fill="#fff">IoT/实车数据通道</text>
+
+    <rect x="608" y="666" width="180" height="28" rx="7" fill="#c07a4a" opacity="0.85"/>
+    <text x="698" y="685" text-anchor="middle" font-size="11" fill="#fff">安全合规网关</text>
+
+    <rect x="808" y="666" width="260" height="28" rx="7" fill="#c07a4a" opacity="0.85"/>
+    <text x="938" y="685" text-anchor="middle" font-size="11" fill="#fff">统一身份 · 权限 · 审计日志</text>
+
+    <!-- ===== Cross-layer arrows ===== -->
+    <!-- 用户层 → MBSE -->
+    <line x1="560" y1="100" x2="560" y2="132" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr)" stroke-dasharray="5,3"/>
+    <text x="574" y="120" font-size="10" fill="#8a8a8a">模型驱动</text>
+
+    <!-- MBSE → 能力域 -->
+    <line x1="300" y1="280" x2="300" y2="300" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr)"/>
+    <line x1="560" y1="280" x2="560" y2="300" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr)"/>
+    <line x1="820" y1="280" x2="820" y2="300" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- 能力域 → 数据底座 -->
+    <line x1="300" y1="500" x2="300" y2="520" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arrD)" stroke-dasharray="5,3"/>
+    <line x1="560" y1="500" x2="560" y2="520" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arrD)" stroke-dasharray="5,3"/>
+    <line x1="820" y1="500" x2="820" y2="520" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arrD)" stroke-dasharray="5,3"/>
+
+    <!-- 数据底座 → 基础设施 -->
+    <line x1="560" y1="610" x2="560" y2="628" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arrD)" stroke-dasharray="5,3"/>
+
+    <!-- 数字孪生横向连接 -->
+    <line x1="268" y1="410" x2="290" y2="410" stroke="#2d7a3a" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="520" y1="410" x2="540" y2="410" stroke="#2d7a3a" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="770" y1="410" x2="790" y2="410" stroke="#2d7a3a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  </svg>
+</div>
+
+<!-- ============ SLIDE 2: V模型映射 ============ -->
+<div class="slide">
+  <div class="slide-title">二、MBSE V 模型 · 软硬一体化研发流程映射</div>
+  <svg viewBox="0 0 1120 520" width="1120" height="520" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#5a7b8d"/>
+      </marker>
+    </defs>
+
+    <!-- V-shape: left side -->
+    <rect x="80" y="40" width="240" height="56" rx="10" fill="#4a90d9" opacity="0.9"/>
+    <text x="200" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">需求分析</text>
+    <text x="200" y="82" text-anchor="middle" font-size="10" fill="#d0e4f7">整车需求 · 功能需求 · 接口需求</text>
+
+    <rect x="130" y="116" width="240" height="56" rx="10" fill="#4a90d9" opacity="0.82"/>
+    <text x="250" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">系统架构设计</text>
+    <text x="250" y="158" text-anchor="middle" font-size="10" fill="#d0e4f7">功能架构 · 逻辑架构 · 物理架构</text>
+
+    <rect x="180" y="192" width="240" height="56" rx="10" fill="#4a90d9" opacity="0.74"/>
+    <text x="300" y="217" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">子系统设计</text>
+    <text x="300" y="234" text-anchor="middle" font-size="10" fill="#d0e4f7">软硬件详细设计 · 接口规格</text>
+
+    <rect x="230" y="268" width="240" height="56" rx="10" fill="#4a90d9" opacity="0.66"/>
+    <text x="350" y="293" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">软硬件开发</text>
+    <text x="350" y="310" text-anchor="middle" font-size="10" fill="#d0e4f7">ECU 开发 · AUTOSAR · 应用软件</text>
+
+    <!-- V-shape: bottom -->
+    <rect x="380" y="370" width="360" height="56" rx="10" fill="#2d7a3a" opacity="0.85"/>
+    <text x="560" y="395" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">集成与验证</text>
+    <text x="560" y="412" text-anchor="middle" font-size="10" fill="#c0e8c8">SIL → MIL → HIL → 实车测试 · 虚实联动</text>
+
+    <!-- V-shape: right side -->
+    <rect x="750" y="268" width="240" height="56" rx="10" fill="#e67e22" opacity="0.85"/>
+    <text x="870" y="293" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">子系统测试</text>
+    <text x="870" y="310" text-anchor="middle" font-size="10" fill="#f5d8b8">ECU 单体测试 · 组件级验证</text>
+
+    <rect x="700" y="192" width="240" height="56" rx="10" fill="#e67e22" opacity="0.78"/>
+    <text x="820" y="217" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">系统集成测试</text>
+    <text x="820" y="234" text-anchor="middle" font-size="10" fill="#f5d8b8">子系统联调 · 整车功能验证</text>
+
+    <rect x="650" y="116" width="240" height="56" rx="10" fill="#e67e22" opacity="0.7"/>
+    <text x="770" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">系统确认</text>
+    <text x="770" y="158" text-anchor="middle" font-size="10" fill="#f5d8b8">需求追溯 · 合规认证 · SOP 签发</text>
+
+    <rect x="600" y="40" width="240" height="56" rx="10" fill="#e67e22" opacity="0.62"/>
+    <text x="720" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">整车验证确认</text>
+    <text x="720" y="82" text-anchor="middle" font-size="10" fill="#f5d8b8">认证试验 · 用户验收 · 投产准备</text>
+
+    <!-- V arrows left side -->
+    <line x1="200" y1="96" x2="250" y2="116" stroke="#5a7b8d" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="250" y1="172" x2="300" y2="192" stroke="#5a7b8d" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="300" y1="248" x2="350" y2="268" stroke="#5a7b8d" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="350" y1="324" x2="460" y2="370" stroke="#5a7b8d" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <!-- V arrows right side -->
+    <line x1="560" y1="426" x2="670" y2="324" stroke="#c07a4a" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="870" y1="324" x2="820" y2="248" stroke="#c07a4a" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="820" y1="192" x2="770" y2="172" stroke="#c07a4a" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="770" y1="116" x2="720" y2="96" stroke="#c07a4a" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <!-- 追溯箭头 (水平虚线) -->
+    <line x1="320" y1="68" x2="600" y2="68" stroke="#b0b0b0" stroke-width="1" stroke-dasharray="4,4" marker-end="url(#arr2)"/>
+    <text x="460" y="62" text-anchor="middle" font-size="10" fill="#999">需求追溯 → 确认</text>
+
+    <line x1="370" y1="144" x2="650" y2="144" stroke="#b0b0b0" stroke-width="1" stroke-dasharray="4,4" marker-end="url(#arr2)"/>
+    <text x="510" y="138" text-anchor="middle" font-size="10" fill="#999">架构追溯 → 验证</text>
+
+    <line x1="420" y1="220" x2="700" y2="220" stroke="#b0b0b0" stroke-width="1" stroke-dasharray="4,4" marker-end="url(#arr2)"/>
+    <text x="560" y="214" text-anchor="middle" font-size="10" fill="#999">设计追溯 → 测试</text>
+
+    <!-- 底部标注 -->
+    <rect x="200" y="460" width="720" height="40" rx="8" fill="#f8f4f0" stroke="#e0d5c0" stroke-width="1"/>
+    <text x="560" y="485" text-anchor="middle" font-size="12" fill="#6b5a3a">
+      数字孪生贯穿全 V 模型：左侧建模 → 底部联合仿真 → 右侧虚实验证 → 闭环反馈至需求
+    </text>
+  </svg>
+</div>
+
+<!-- ============ SLIDE 3: 软硬一体化 ============ -->
+<div class="slide">
+  <div class="slide-title">三、软硬一体化设计开发流程</div>
+  <svg viewBox="0 0 1120 380" width="1120" height="380" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#6b7b8d"/>
+      </marker>
+    </defs>
+
+    <!-- 三个并行轨道 -->
+    <rect x="40" y="24" width="1040" height="48" rx="10" fill="#eef3fb" stroke="#c5d8ef" stroke-width="1"/>
+    <text x="560" y="53" text-anchor="middle" font-size="14" font-weight="600" fill="#3a6ea5">统一模型基线（SysML / 数字孪生模型库）</text>
+
+    <!-- 硬件轨道 -->
+    <rect x="40" y="90" width="326" height="240" rx="10" fill="#fff8f0" stroke="#e6c9a8" stroke-width="1"/>
+    <text x="203" y="116" text-anchor="middle" font-size="13" font-weight="600" fill="#8c5a3a">硬件轨道</text>
+    <rect x="60" y="128" width="286" height="36" rx="7" fill="#e67e22" opacity="0.2" stroke="#e67e22" stroke-width="0.8"/>
+    <text x="203" y="151" text-anchor="middle" font-size="11" fill="#8c5a3a">硬件需求 → 原理设计 → PCB/结构</text>
+    <rect x="60" y="174" width="286" height="36" rx="7" fill="#e67e22" opacity="0.2" stroke="#e67e22" stroke-width="0.8"/>
+    <text x="203" y="197" text-anchor="middle" font-size="11" fill="#8c5a3a">ECU 硬件选型 · BOM 生成</text>
+    <rect x="60" y="220" width="286" height="36" rx="7" fill="#e67e22" opacity="0.2" stroke="#e67e22" stroke-width="0.8"/>
+    <text x="203" y="243" text-anchor="middle" font-size="11" fill="#8c5a3a">样件试制 · 硬件测试台架</text>
+    <rect x="60" y="266" width="286" height="36" rx="7" fill="#e67e22" opacity="0.2" stroke="#e67e22" stroke-width="0.8"/>
+    <text x="203" y="289" text-anchor="middle" font-size="11" fill="#8c5a3a">EMC · 环境可靠性测试</text>
+
+    <!-- 软件轨道 -->
+    <rect x="394" y="90" width="326" height="240" rx="10" fill="#f0f8f0" stroke="#b8dcc0" stroke-width="1"/>
+    <text x="557" y="116" text-anchor="middle" font-size="13" font-weight="600" fill="#2d7a3a">软件轨道</text>
+    <rect x="414" y="128" width="286" height="36" rx="7" fill="#2d7a3a" opacity="0.15" stroke="#2d7a3a" stroke-width="0.8"/>
+    <text x="557" y="151" text-anchor="middle" font-size="11" fill="#2d6a3a">软件需求 → 架构设计 → SOA 服务</text>
+    <rect x="414" y="174" width="286" height="36" rx="7" fill="#2d7a3a" opacity="0.15" stroke="#2d7a3a" stroke-width="0.8"/>
+    <text x="557" y="197" text-anchor="middle" font-size="11" fill="#2d6a3a">AUTOSAR CP/AP 配置 · SWC 开发</text>
+    <rect x="414" y="220" width="286" height="36" rx="7" fill="#2d7a3a" opacity="0.15" stroke="#2d7a3a" stroke-width="0.8"/>
+    <text x="557" y="243" text-anchor="middle" font-size="11" fill="#2d6a3a">SIL 仿真 · 代码生成 · 静态分析</text>
+    <rect x="414" y="266" width="286" height="36" rx="7" fill="#2d7a3a" opacity="0.15" stroke="#2d7a3a" stroke-width="0.8"/>
+    <text x="557" y="289" text-anchor="middle" font-size="11" fill="#2d6a3a">CI/CD · OTA 灰度发布</text>
+
+    <!-- 联合验证轨道 -->
+    <rect x="748" y="90" width="332" height="240" rx="10" fill="#f0eef8" stroke="#cfc0e0" stroke-width="1"/>
+    <text x="914" y="116" text-anchor="middle" font-size="13" font-weight="600" fill="#6b3fa0">联合验证轨道</text>
+    <rect x="768" y="128" width="292" height="36" rx="7" fill="#7b5ea7" opacity="0.15" stroke="#7b5ea7" stroke-width="0.8"/>
+    <text x="914" y="151" text-anchor="middle" font-size="11" fill="#5a3a8a">接口一致性检查 · 模型同步</text>
+    <rect x="768" y="174" width="292" height="36" rx="7" fill="#7b5ea7" opacity="0.15" stroke="#7b5ea7" stroke-width="0.8"/>
+    <text x="914" y="197" text-anchor="middle" font-size="11" fill="#5a3a8a">MIL 联合仿真 · 虚拟整车</text>
+    <rect x="768" y="220" width="292" height="36" rx="7" fill="#7b5ea7" opacity="0.15" stroke="#7b5ea7" stroke-width="0.8"/>
+    <text x="914" y="243" text-anchor="middle" font-size="11" fill="#5a3a8a">HIL 半实物台架 · 软硬件联调</text>
+    <rect x="768" y="266" width="292" height="36" rx="7" fill="#7b5ea7" opacity="0.15" stroke="#7b5ea7" stroke-width="0.8"/>
+    <text x="914" y="289" text-anchor="middle" font-size="11" fill="#5a3a8a">实车标定 · 数据回灌孪生</text>
+
+    <!-- 水平同步箭头 -->
+    <line x1="366" y1="146" x2="414" y2="146" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr3)"/>
+    <line x1="366" y1="242" x2="414" y2="242" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr3)"/>
+    <line x1="720" y1="146" x2="768" y2="146" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr3)"/>
+    <line x1="720" y1="242" x2="768" y2="242" stroke="#6b7b8d" stroke-width="1.4" marker-end="url(#arr3)"/>
+
+    <!-- 反馈箭头 -->
+    <path d="M914,330 L914,350 L203,350 L203,330" stroke="#b0b0b0" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr3)"/>
+    <text x="560" y="364" text-anchor="middle" font-size="10" fill="#999">实车数据闭环 → 模型修正 → 迭代优化</text>
+
+    <!-- 下方统一基线 -->
+    <rect x="200" y="340" width="720" height="10" rx="4" fill="#4a90d9" opacity="0.15"/>
+  </svg>
+</div>
+
+</div>
+
+</body>
+</html>
